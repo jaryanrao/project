@@ -1,1 +1,153 @@
+//for python or java
+
+docker build -t appname .
+docker run -it appname
+
+//basic python
+>pyfile
+a = int(input("Enter a value: "))
+b = int(input("Enter b value: "))
+
+c = a + b
+
+print("The sum of two values is:", c)
+
+>docker
+FROM python:3.12-alpine
+WORKDIR /app
+COPY app.py /app
+CMD ["python", "app.py"]
+
+//basic java
+>java
+
+import java.util.Scanner;
+
+class App {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter a value: ");
+        int a = sc.nextInt();
+
+        System.out.print("Enter b value: ");
+        int b = sc.nextInt();
+
+        int c = a + b;
+
+        System.out.println("The sum of two values is: " + c);
+
+        sc.close();
+    }
+}
+
+>docker
+
+FROM eclipse-temurin:17-jdk-alpine
+WORKDIR /app
+COPY App.java /app
+RUN javac App.java
+CMD ["java", "App"]
+
+//parameterized
+>java
+
+class App {
+    int id;
+    String name;
+
+    App(int i, String n) {
+        id = i;
+        name = n;
+    }
+
+    void display() {
+        System.out.println(id + " " + name);
+    }
+
+    public static void main(String[] args) {
+        App s = new App(101, "Student");
+        s.display();
+    }
+}
+
+>docker
+
+FROM eclipse-temurin:17-jdk-alpine
+WORKDIR /app
+COPY App.java /app
+RUN javac App.java
+CMD ["java", "App"]
+
+//palindrome
+>java
+
+import java.util.Scanner;
+
+class App {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter a number: ");
+        int n = sc.nextInt();
+
+        int temp = n;
+        int rev = 0;
+
+        while (n > 0) {
+            rev = rev * 10 + n % 10;
+            n = n / 10;
+        }
+
+        if (temp == rev)
+            System.out.println("Palindrome");
+        else
+            System.out.println("Not Palindrome");
+
+        sc.close();
+    }
+}
+
+>docker
+
+FROM eclipse-temurin:17-jdk-alpine
+WORKDIR /app
+COPY App.java /app
+RUN javac App.java
+CMD ["java", "App"]
+
+//inheritance
+>java
+
+class Parent {
+    void show() {
+        System.out.println("Parent class");
+    }
+}
+
+class App extends Parent {
+    void display() {
+        System.out.println("Child class");
+    }
+
+    public static void main(String[] args) {
+        App obj = new App();
+
+        obj.show();
+        obj.display();
+    }
+}
+
+>docker
+
+FROM eclipse-temurin:17-jdk-alpine
+WORKDIR /app
+COPY App.java /app
+RUN javac App.java
+CMD ["java", "App"]
+
+
+
+
+
 
